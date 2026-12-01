@@ -4,7 +4,7 @@
 / {
 	metadata {
 		title = "Enable recomputer rk3576 cam0 rpi v3";
-		compatible = "seeed,recomputer rk3576 devkit";
+		compatible = "seeed,recomputer-rk3576-devkit";
 		category = "camera";
 		exclusive = "recomputer-rk3576-cam0";
 		description = "Enable CAM0 Raspberry Pi Camera v3 (IMX708) pipeline.";

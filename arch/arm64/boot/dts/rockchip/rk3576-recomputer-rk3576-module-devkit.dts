@@ -12,7 +12,7 @@
 #include "rk3576-recomputer-som-cam0-i2c5-m2.dtsi"
 #include "rk3576-recomputer-som-cam1-i2c6-m3.dtsi"
 / {
-	model = "Seeed Studio ReComputer RK3576 Module Dev Kit";
+	model = "Seeed Studio reComputer RK3576 Module Dev Kit";
 	compatible = "seeed,recomputer-rk3576-module-devkit", "rockchip,rk3576";
 
 	/delete-node/ chosen;
@@ -77,16 +77,6 @@
 		pinctrl-names = "default";
 		pinctrl-0 = <&sdmmc_pwr_en>;
 	};
-
-	dp0_sound: dp0-sound {
-		compatible = "rockchip,hdmi";
-		rockchip,mclk-fs = <512>;
-		rockchip,card-name = "rockchip-dp0";
-		rockchip,cpu = <&spdif_tx3>;
-		rockchip,codec = <&dp0 1>;
-		rockchip,jack-det;
-	};
-
 
 	es8311_sound: es8311-sound {
 		status = "okay";
@@ -229,20 +219,12 @@
 	};
 };
 
+/* eMMC params and status come from rk3576-recomputer-som-emmc.dtsi */
 &sdhci {
-	bus-width = <8>;
-	no-sdio;
-	no-sd;
-	non-removable;
-	max-frequency = <200000000>;
-	mmc-hs400-1_8v;
-	mmc-hs400-enhanced-strobe;
-	full-pwr-cycle-in-suspend;
 	vmmc-supply = <&vcc_3v3_s3>;
 	vqmmc-supply = <&vcc_1v8_s3>;
 	pinctrl-names = "default";
 	pinctrl-0 = <&emmc_bus8 &emmc_clk &emmc_cmd &emmc_strb>;
-	status = "okay";
 };
 
 &sai1 {
@@ -257,23 +239,9 @@
 };
 
 &sdmmc {
-        max-frequency = <100000000>;
-        pinctrl-0 = <&sdmmc0_clk &sdmmc0_cmd &sdmmc0_det &sdmmc0_bus4>;
-        pinctrl-names = "default";
-        no-sdio;
-        no-mmc;
-        bus-width = <4>;
-        cap-mmc-highspeed;
-        cap-sd-highspeed;
-        disable-wp;
-        sd-uhs-sdr104;
-        vqmmc-supply = <&vccio_sd_s0>;
-        vmmc-supply = <&sdmmc_pwr>;
-        status = "okay";
-};
-
-&combphy0_ps {
-	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&sdmmc0_clk &sdmmc0_cmd &sdmmc0_det &sdmmc0_bus4>;
+	vmmc-supply = <&sdmmc_pwr>;
 };
 
 &pcie0 {
@@ -415,54 +383,14 @@
 	};
 };
 
-/* DP */
-&dp {
-	status = "okay";
-};
-
-&dp0 {
-	status = "okay";
-};
-
+/* DP: som common routes dp0 on vp1, the unused vp routes stay disabled */
 &dp0_in_vp0 {
 	status = "disabled";
-};
-
-&dp0_in_vp1 {
-	status = "okay";
 };
 
 &dp0_in_vp2 {
 	status = "disabled";
 };
-
-&vp1 {
-	status = "okay";
-};
-
-&route_dp0 {
-	status = "okay";
-	connect = <&vp1_out_dp0>;
-};
-
-&dp0_sound {
-	status = "okay";
-};
-
-&spdif_tx3 {
-	status = "okay";
-};
-
-/* USB2 OTG0 */
-&u2phy0 {
-	status = "okay";
-};
-
-&u2phy0_otg {
-	rockchip,typec-vbus-det;
-	status = "okay";
-};
-
 
 &pwm2_8ch_7 {
 	pinctrl-0 = <&pwm2m2_ch7>;
