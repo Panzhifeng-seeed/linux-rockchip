@@ -1,0 +1,97 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * Copyright (c) 2024 Rockchip Electronics Co., Ltd.
+ * Copyright (c) 2024 Radxa Computer (Shenzhen) Co., Ltd.
+ *
+ * reComputer RK3588 devkit-family bits on top of the SoC-level common
+ * (rk3588-recomputer-soc.dtsi): the adc volume-up key, storage controller
+ * capability config (eMMC HS200, sdmmc), the DP display routing and the
+ * SSD power rail. Pin assignments and power switches stay in the
+ * per-board dts.
+ */
+
+#include "rk3588-recomputer-soc.dtsi"
+
+/ {
+	adc-keys {
+		compatible = "adc-keys";
+		io-channels = <&saradc 1>;
+		io-channel-names = "buttons";
+		keyup-threshold-microvolt = <1800000>;
+		status = "okay";
+
+		volumeup-key {
+			linux,code = <KEY_VOLUMEUP>;
+			label = "volume up";
+			press-threshold-microvolt = <1750000>;
+		};
+	};
+
+	vcc3v3_pcie30_ssd: vcc3v3-pcie30-ssd-regulator {
+		regulator-boot-on;
+		regulator-always-on;
+		compatible = "regulator-fixed";
+		regulator-name = "vcc3v3_pcie30_ssd";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		// startup-delay-us = <5000>;
+		vin-supply = <&vcc12v0_sys>;
+	};
+
+	dp0_sound: dp0-sound {
+		status = "okay";
+		compatible = "rockchip,hdmi";
+		rockchip,card-name= "rockchip-hdmi2";
+		rockchip,mclk-fs = <512>;
+		rockchip,cpu = <&spdif_tx2>;
+		rockchip,codec = <&dp0 1>;
+		rockchip,jack-det;
+	};
+};
+
+/***************** storage **************************/
+&sdhci {
+	bus-width = <8>;
+	no-sdio;
+	no-sd;
+	non-removable;
+	max-frequency = <150000000>;
+	mmc-hs200-1_8v;
+};
+
+&sdmmc {
+        max-frequency = <115000000>;
+        no-sdio;
+        no-mmc;
+        bus-width = <4>;
+        cap-mmc-highspeed;
+        cap-sd-highspeed;
+        disable-wp;
+        sd-uhs-sdr104;
+        vqmmc-supply = <&vccio_sd_s0>;
+        status = "okay";
+};
+
+/* x4 lane aggregation serves the pcie3x4 SSD slot of this family */
+&pcie30phy {
+	rockchip,pcie30-phymode = <PHY_MODE_PCIE_AGGREGATION>;
+	status = "okay";
+};
+
+/************************DP************************/
+&dp0 {
+	status = "okay";
+};
+
+&dp0_in_vp2 {
+	status = "okay";
+};
+
+&route_dp0 {
+	status = "okay";
+	connect = <&vp2_out_dp0>;
+};
+
+&spdif_tx2 {
+	status = "okay";
+};

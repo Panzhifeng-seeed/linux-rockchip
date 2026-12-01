@@ -4,7 +4,7 @@
 / {
 	metadata {
 		title = "Enable recomputer rk3588 cam0 rpi v3";
-		compatible = "seeed studio,recomputer rk3588 devkit";
+		compatible = "seeed,recomputer-rk3588-devkit";
 		category = "camera";
 		exclusive = "recomputer-rk3588-cam0";
 		description = "Enable CAM0 Raspberry Pi Camera v3 (IMX708).";
